@@ -39,7 +39,7 @@ type VerifyProjectPaymentParams struct {
 	ProductID            string
 	PurchaseToken        string
 	PackageName          string
-	Provider             string // default google_play
+	Provider             string // payment plugin id; required
 	BillingContactUserID string
 }
 
@@ -164,7 +164,7 @@ func (c *Client) executeProjectPaymentRaw(ctx context.Context, method, path stri
 func (c *Client) VerifyProjectPayment(ctx context.Context, params VerifyProjectPaymentParams) (*ProjectTenantSubscription, error) {
 	provider := strings.TrimSpace(params.Provider)
 	if provider == "" {
-		provider = "google_play"
+		return nil, fmt.Errorf("provider is required")
 	}
 	projectID := strings.TrimSpace(params.ProjectID)
 	if projectID == "" {
